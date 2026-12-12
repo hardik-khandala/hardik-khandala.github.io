@@ -21,13 +21,9 @@
             </span>
           </div>
 
-          <div class="md:col-span-8 md:col-start-5 flex flex-col gap-[32px]">
+          <div class="md:col-span-8 md:col-start-5 flex flex-col gap-[24px]">
             @for (role of company.roles; track role.title) {
               <div>
-                @if (role.promoted) {
-                  <span class="type-mono text-[#6B6B6B] mb-[4px] block">Promoted</span>
-                }
-
                 <h3 class="type-h3 text-[#111111]">
                   {{ role.title }}
                 </h3>
@@ -42,6 +38,12 @@
                   }
                 </ul>
               </div>
+
+              @if (role.promotionNote) {
+                <p class="type-small text-[#6B6B6B]">
+                  {{ role.promotionNote }}
+                </p>
+              }
             }
           </div>
         </div>

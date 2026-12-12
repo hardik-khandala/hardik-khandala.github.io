@@ -9,7 +9,7 @@ interface ExperienceRoleView {
   title: string;
   type: EmploymentType;
   rangeLabel: string;
-  promoted: boolean;
+  promotionNote?: string;
   bullets: string[];
 }
 
@@ -39,7 +39,7 @@ export class Workspace {
         title: role.title,
         type: role.type,
         rangeLabel: formatRange(role.startDate, role.endDate),
-        promoted: Boolean(role.promoted),
+        promotionNote: role.promotionNote,
         bullets: role.description,
       })),
     };

@@ -4,10 +4,10 @@ export const ABOUT_PROSE =
   'I earned my Information Technology engineering degree from LDRP Institute of Technology & Research in 2025. At Stridely Solutions, I architected InstaBuild360’s Python backend and voice agent; earlier at Radixweb, I built enterprise web apps in .NET Core and Angular.';
 
 export const ABOUT_FACTS: AboutFact[] = [
-  { label: 'Based',     value: 'Ahmedabad, India' },
-  { label: 'Focus',     value: 'AI Agents & Backend Systems' },
-  { label: 'Currently', value: 'Stridely Solutions' },
-  { label: 'Open to',   value: 'Backend & AI Engineering Roles' },
+  { label: 'Based',   value: 'Ahmedabad, India' },
+  { label: 'Focus',   value: 'AI Agents & Backend Systems' },
+  { label: 'Open to', value: 'Backend & AI Engineering Roles' },
+  { label: 'Status',  value: 'Open to work' },
 ];
 
 export const SKILLS_PROSE =

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting — Hardik Khandala</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (function () {
+      var path = window.location.pathname.replace(/\/+$/, '').toLowerCase();
+      var segment = path.split('/').pop();
+      var section = (segment === 'work' || segment === 'about' || segment === 'home')
+        ? segment
+        : '';
+      if (section) {
+        try { sessionStorage.setItem('gh_redirect_section', section); } catch (e) {}
+      }
+      window.location.replace('/index.html' + (section ? '#' + section : ''));
+    })();
+  </script>
+  <meta http-equiv="refresh" content="0; url=/index.html">
+</head>
+<body style="background:#FAF9F7;color:#111111;font-family:system-ui,sans-serif;padding:2rem;">
+  <p>Redirecting to <a href="/index.html" style="color:#0F5132;">Hardik Khandala</a>…</p>
+</body>
+</html>

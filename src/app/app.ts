@@ -18,9 +18,20 @@ export class App {
 
   constructor() {
     afterNextRender(() => {
-      const hash = window.location.hash.replace('#', '') as Section;
-      if (hash === Section.About || hash === Section.Work) {
-        this.sectionNavigation.scrollTo(hash);
+      let target = window.location.hash.replace('#', '') as Section;
+      try {
+        const stored = sessionStorage.getItem('gh_redirect_section');
+        if (stored) {
+          sessionStorage.removeItem('gh_redirect_section');
+          if (!target) {
+            target = stored as Section;
+          }
+        }
+      } catch {
+        // Ignore storage access errors in restricted contexts.
+      }
+      if (target === Section.About || target === Section.Work) {
+        this.sectionNavigation.scrollTo(target);
       }
     });
   }
