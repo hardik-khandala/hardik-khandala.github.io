@@ -1,418 +1,125 @@
-<section class="px-6 sm:px-10 md:px-16 pt-10 md:pt-16 pb-6 max-w-4xl mx-auto">
+<div class="w-full">
 
-  <!-- Experience Section Header -->
-  <div appScrollReveal="left" [revealDelay]="100" class="mb-12">
-    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple/[0.08] border border-purple/20 mb-3">
-      <i class="ti ti-timeline text-purple text-xs" aria-hidden="true"></i>
-      <span class="text-purple text-xs font-mono font-medium uppercase tracking-wider">
-        Career Journey
-      </span>
-    </div>
-    <h2 class="text-text-primary font-extrabold text-3xl sm:text-4xl md:text-5xl tracking-tight">
-      Work Experience
+  <!-- Experience -->
+  <section class="max-w-[1120px] mx-auto px-[24px] md:px-[48px] py-[32px] md:py-[48px] border-b border-[#E5E2DC]">
+    <h2 class="type-h2 text-[#111111] mb-[24px]">
+      Experience
     </h2>
-    <p class="text-text-secondary text-sm sm:text-base mt-2 max-w-xl">
-      A timeline of engineering roles building real-time AI agents, scalable cloud services, and enterprise web applications.
-    </p>
-  </div>
 
-  <!-- Timeline -->
-  <div class="relative pl-6 sm:pl-8">
-
-    <!-- Glowing Continuous Center-Left Circuit Line -->
-    <div class="absolute left-[11px] sm:left-[15px] top-4 bottom-4 w-[2px]
-                bg-gradient-to-b from-teal via-purple to-border rounded-full opacity-60"></div>
-
-    @for (exp of experiences; track exp.company; let i = $index; let isLast = $last) {
-
-    <!-- Each Experience Block with Side-Slide Scroll Reveal -->
-    <div [appScrollReveal]="i % 2 === 0 ? 'left' : 'right'"
-         [revealDelay]="i * 150"
-         class="relative mb-12"
-         [class.mb-0]="isLast">
-
-      <!-- Timeline Node Marker with Halo Glow -->
-      <div class="absolute -left-[23px] sm:-left-[27px] top-[6px]
-                  w-6 h-6 rounded-full bg-[#06070a] border-2 border-teal
-                  flex items-center justify-center shadow-[0_0_15px_rgba(0,245,184,0.4)]">
-        <div class="w-2 h-2 rounded-full bg-teal animate-ping opacity-75"></div>
-        <div class="w-2 h-2 rounded-full bg-teal absolute"></div>
-      </div>
-
-      <!-- Company Glass Card Container -->
-      <div class="glass-card rounded-2xl p-5 sm:p-7 border border-white/[0.08] relative overflow-hidden">
-        
-        <!-- Subtle top gradient sheen -->
-        <div class="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-teal/40 to-transparent"></div>
-
-        <!-- Company Header Row -->
-        <div class="flex items-start sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-white/[0.06] flex-wrap sm:flex-nowrap">
-          <div class="flex items-center gap-3.5">
-            <div class="w-12 h-12 rounded-xl bg-white/[0.04] border border-white/[0.1] p-1.5 flex items-center justify-center shrink-0 overflow-hidden shadow-inner">
-              <img [src]="exp.logo" [alt]="exp.company" class="w-full h-full object-contain rounded-lg"
-                   onerror="this.style.display='none'" />
-            </div>
-            <div>
-              <h3 class="text-text-primary font-bold text-lg sm:text-xl tracking-tight">
-                {{ exp.company }}
-              </h3>
-              <p class="text-text-muted text-xs sm:text-sm font-medium flex items-center gap-2 mt-0.5">
-                <span>{{ exp.location }}</span>
-                <span class="inline-block w-1 h-1 rounded-full bg-text-muted"></span>
-                <span class="text-text-secondary">{{ exp.workMode }}</span>
-              </p>
-            </div>
+    <div class="divide-y divide-[#E5E2DC] border-t border-[#E5E2DC]">
+      @for (company of companies; track company.company) {
+        <div class="py-[24px] flex flex-col gap-[24px] md:grid md:grid-cols-12 md:gap-[24px] items-start">
+          <div class="md:col-span-3 flex flex-col gap-[4px]">
+            <span class="type-mono text-[#111111]">
+              {{ company.company }}
+            </span>
+            <span class="type-mono text-[#6B6B6B]">
+              {{ company.location }} · {{ company.workMode }}
+            </span>
+            <span class="type-mono text-[#6B6B6B]">
+              {{ company.rangeLabel }}
+            </span>
           </div>
 
-          <!-- Total Duration Badge if multi-role -->
-          @if (exp.roles.length > 1) {
-            <span class="px-3 py-1 rounded-full text-xs font-mono font-medium text-teal bg-teal/[0.08] border border-teal/20 self-start sm:self-auto">
-              Total: {{ exp.roles | totalDuration }}
-            </span>
-          }
-        </div>
+          <div class="md:col-span-8 md:col-start-5 flex flex-col gap-[32px]">
+            @for (role of company.roles; track role.title) {
+              <div>
+                @if (role.promoted) {
+                  <span class="type-mono text-[#6B6B6B] mb-[4px] block">Promoted</span>
+                }
 
-        <!-- Nested Roles -->
-        <div class="flex flex-col gap-8">
-          @for (role of exp.roles; track role.title; let isRoleFirst = $first) {
-
-          <div class="relative flex flex-col gap-3">
-            
-            <!-- Role Title & Tenure Row -->
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-              <div class="flex items-center gap-2.5">
-                <span class="w-2 h-2 rounded-full bg-purple shadow-[0_0_8px_rgba(168,85,247,0.7)] shrink-0"></span>
-                <h4 class="text-text-primary font-semibold text-base sm:text-lg">
+                <h3 class="type-h3 text-[#111111]">
                   {{ role.title }}
-                </h4>
-              </div>
-              <div class="flex items-center gap-2 text-text-muted text-xs font-mono pl-4 sm:pl-0">
-                <span>{{ role.startDate | fmtDate }} – {{ role.endDate | fmtDate }}</span>
-                <span class="text-teal font-medium">({{ role.startDate | duration: role.endDate }})</span>
-              </div>
-            </div>
+                </h3>
 
-            <!-- Role Bullet Descriptions -->
-            @if (role.description.length > 0) {
-              <ul class="flex flex-col gap-2.5 my-1 pl-4 sm:pl-5">
-                @for (point of role.description; track point) {
-                  <li class="flex items-start gap-2.5 text-text-secondary text-xs sm:text-sm leading-relaxed">
-                    <span class="text-teal text-xs mt-1 shrink-0">✦</span>
-                    <span>{{ point }}</span>
-                  </li>
-                }
-              </ul>
-            }
+                <p class="type-mono text-[#6B6B6B] mt-[4px]">
+                  {{ role.type }} · {{ role.rangeLabel }}
+                </p>
 
-            <!-- Role Skills Tags -->
-            @if (role.skills.length > 0) {
-              <div class="flex flex-wrap gap-1.5 pl-4 sm:pl-5 pt-1">
-                @for (skill of role.skills; track skill) {
-                  <span class="px-2.5 py-1 text-[11px] font-mono font-medium
-                               text-purple bg-purple/[0.08] border border-purple/20
-                               rounded-lg hover:border-purple/40 hover:bg-purple/[0.12]
-                               transition-all duration-200">
-                    {{ skill }}
-                  </span>
-                }
+                <ul class="list-disc pl-[24px] mt-[12px] flex flex-col gap-[8px] max-w-[68ch]">
+                  @for (point of role.bullets; track point) {
+                    <li class="type-body text-[#111111]">{{ point }}</li>
+                  }
+                </ul>
               </div>
             }
-
           </div>
-          }
         </div>
-
-      </div>
-
+      }
     </div>
-    }
-  </div>
+  </section>
 
-  <!-- Projects Section Header -->
-  <div appScrollReveal="left" [revealDelay]="100" class="mt-20 mb-10">
-    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal/[0.08] border border-teal/20 mb-3">
-      <i class="ti ti-code text-teal text-xs" aria-hidden="true"></i>
-      <span class="text-teal text-xs font-mono font-medium uppercase tracking-wider">
-        Featured Work
-      </span>
-    </div>
-    <h2 class="text-text-primary font-extrabold text-3xl sm:text-4xl md:text-5xl tracking-tight">
-      Selected Projects
+  <!-- Projects -->
+  <section class="max-w-[1120px] mx-auto px-[24px] md:px-[48px] py-[32px] md:py-[48px] border-b border-[#E5E2DC]">
+    <h2 class="type-h2 text-[#111111] mb-[24px]">
+      Projects
     </h2>
-    <p class="text-text-secondary text-sm sm:text-base mt-2 max-w-xl">
-      Production AI architectures, computer vision pipelines, and full-stack software solutions.
-    </p>
-  </div>
 
-  <!-- Bento Projects Grid with Alternating Side Scroll Animations -->
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-    @for (project of projects; track project.title; let idx = $index) {
+    <div class="divide-y divide-[#E5E2DC] border-t border-[#E5E2DC]">
+      @for (project of projects; track project.title; let idx = $index) {
+        <article class="py-[24px] md:py-[32px] flex flex-col gap-[24px] md:grid md:grid-cols-12 md:gap-[24px] items-start">
 
-    <div [appScrollReveal]="idx % 2 === 0 ? 'left' : 'right'"
-         [revealDelay]="idx * 150"
-         (click)="openProject(project)"
-         class="glass-card rounded-2xl p-6 cursor-pointer group flex flex-col justify-between
-                relative overflow-hidden hover:border-teal/40 transition-all duration-300">
+          <div class="w-full md:col-span-5"
+               [class.md:order-2]="idx % 2 === 1">
+            <img [src]="project.imageUrl"
+                 [alt]="project.imageAlt"
+                 class="w-full aspect-[16/10] object-cover border border-[#E5E2DC] rounded-[2px] bg-[#FFFFFF] block"
+                 loading="lazy" />
+          </div>
 
-      <!-- Top corner gradient accent -->
-      <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-teal/[0.08] to-transparent rounded-bl-full pointer-events-none"></div>
+          <div class="w-full md:col-span-7 max-w-[68ch]"
+               [class.md:order-1]="idx % 2 === 1">
+            <h3 class="type-h3 text-[#111111]">
+              {{ project.title }}
+            </h3>
 
-      <div class="flex flex-col gap-3">
-        <!-- Header row -->
-        <div class="flex items-center justify-between gap-2">
-          <h3 class="text-text-primary font-bold text-lg sm:text-xl tracking-tight group-hover:text-teal transition-colors duration-200">
-            {{ project.title }}
-          </h3>
-          <span class="w-7 h-7 rounded-lg bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-text-muted group-hover:text-teal group-hover:border-teal/30 transition-all duration-200">
-            <i class="ti ti-arrow-up-right text-base" aria-hidden="true"></i>
-          </span>
-        </div>
-
-        <!-- Description -->
-        <p class="text-text-secondary text-xs sm:text-sm leading-relaxed line-clamp-3">
-          {{ project.description }}
-        </p>
-
-        <!-- Tech Chips -->
-        <div class="flex flex-wrap gap-1.5 pt-2">
-          @for (tech of project.technologies; track tech) {
-            <span class="px-2 py-0.5 text-[10px] font-mono font-medium
-                         text-cyan bg-cyan/[0.06] border border-cyan/20
-                         rounded-md">
-              {{ tech }}
-            </span>
-          }
-        </div>
-      </div>
-
-      <!-- Action Footer Links -->
-      @if (project.githubUrl || project.liveUrl) {
-        <div class="flex items-center gap-4 pt-4 mt-4 border-t border-white/[0.06]">
-          @if (project.githubUrl) {
-            <a [href]="project.githubUrl"
-               target="_blank"
-               rel="noopener noreferrer"
-               (click)="$event.stopPropagation()"
-               class="inline-flex items-center gap-1.5 text-text-muted text-xs font-mono
-                      hover:text-teal transition-colors duration-200">
-              <i class="ti ti-brand-github text-base" aria-hidden="true"></i>
-              <span>GitHub</span>
-            </a>
-          }
-          @if (project.liveUrl) {
-            <a [href]="project.liveUrl"
-               target="_blank"
-               rel="noopener noreferrer"
-               (click)="$event.stopPropagation()"
-               class="inline-flex items-center gap-1.5 text-text-muted text-xs font-mono
-                      hover:text-teal transition-colors duration-200">
-              <i class="ti ti-external-link text-base" aria-hidden="true"></i>
-              <span>Live Demo</span>
-            </a>
-          }
-        </div>
-      }
-
-    </div>
-    }
-  </div>
-
-  <!-- Apple Liquid Glass Project Detail Modal -->
-  @if (selectedProject()) {
-    <div id="modal-backdrop"
-         (click)="onBackdropClick($event)"
-         class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md
-                flex items-center justify-center p-4 sm:p-6 animate-fadeIn">
-
-      <div class="liquid-glass-pill bg-[#0e1017]/95 border border-white/[0.15] rounded-3xl
-                  w-full max-w-xl max-h-[85vh] overflow-y-auto p-6 sm:p-8
-                  flex flex-col gap-5 shadow-2xl animate-scaleUp modern-scrollbar">
-
-        <!-- Modal Header -->
-        <div class="flex items-start justify-between gap-4 pb-4 border-b border-white/[0.08]">
-          <div>
-            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-teal/[0.08] border border-teal/20 text-teal text-[10px] font-mono uppercase mb-1.5">
-              Project Details
+            <div class="mt-[16px] flex flex-col gap-[12px]">
+              <div>
+                <span class="type-mono text-[#6B6B6B] block">What it does</span>
+                <p class="type-body text-[#111111] mt-[4px]">{{ project.whatItDoes }}</p>
+              </div>
+              <div>
+                <span class="type-mono text-[#6B6B6B] block">The hard part</span>
+                <p class="type-body text-[#111111] mt-[4px]">{{ project.theHardPart }}</p>
+              </div>
+              <div>
+                <span class="type-mono text-[#6B6B6B] block">What happened</span>
+                <p class="type-body text-[#111111] mt-[4px]">{{ project.whatHappened }}</p>
+              </div>
             </div>
-            <h2 class="text-text-primary font-extrabold text-2xl tracking-tight">
-              {{ selectedProject()!.title }}
-            </h2>
-          </div>
-          <button (click)="closeProject()"
-                  class="w-9 h-9 rounded-full bg-white/[0.05] border border-white/[0.1]
-                         flex items-center justify-center text-text-muted
-                         hover:text-text-primary hover:bg-white/[0.1] hover:rotate-90
-                         transition-all duration-200 shrink-0 cursor-pointer">
-            <i class="ti ti-x text-lg" aria-hidden="true"></i>
-          </button>
-        </div>
 
-        <!-- Detailed Bullet Points -->
-        <div class="flex flex-col gap-3">
-          <h4 class="text-text-primary font-semibold text-xs font-mono uppercase tracking-wider text-text-muted">
-            Architecture & Key Deliverables
-          </h4>
-          <ul class="flex flex-col gap-2.5">
-            @for (point of selectedProject()!.details; track point) {
-              <li class="flex items-start gap-2.5 text-text-secondary text-xs sm:text-sm leading-relaxed">
-                <span class="text-teal text-xs mt-1 shrink-0">✦</span>
-                <span>{{ point }}</span>
-              </li>
-            }
-          </ul>
-        </div>
-
-        <!-- Tech Stack Badges -->
-        <div class="flex flex-col gap-2.5 pt-4 border-t border-white/[0.08]">
-          <h4 class="text-text-muted font-semibold text-xs font-mono uppercase tracking-wider">
-            Technologies & Tools
-          </h4>
-          <div class="flex flex-wrap gap-1.5">
-            @for (tech of selectedProject()!.technologies; track tech) {
-              <span class="px-2.5 py-1 text-xs font-mono font-medium
-                           text-purple bg-purple/[0.08] border border-purple/20
-                           rounded-lg">
-                {{ tech }}
-              </span>
-            }
-          </div>
-        </div>
-
-        <!-- Modal External Links -->
-        @if (selectedProject()!.githubUrl || selectedProject()!.liveUrl) {
-          <div class="flex items-center gap-4 pt-4 border-t border-white/[0.08]">
-            @if (selectedProject()!.githubUrl) {
-              <a [href]="selectedProject()!.githubUrl"
-                 target="_blank"
-                 rel="noopener noreferrer"
-                 class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-medium text-xs text-text-primary
-                        bg-white/[0.05] border border-white/[0.1] hover:bg-white/[0.1] hover:border-teal/40 hover:text-teal
-                        transition-all duration-200">
-                <i class="ti ti-brand-github text-base" aria-hidden="true"></i>
-                <span>View Source Code</span>
+            <div class="mt-[16px]">
+              <a [href]="project.linkUrl"
+                 [attr.target]="project.isExternal ? '_blank' : null"
+                 [attr.rel]="project.isExternal ? 'noopener noreferrer' : null"
+                 class="type-small link-editorial">
+                {{ project.linkLabel }}
               </a>
-            }
-            @if (selectedProject()!.liveUrl) {
-              <a [href]="selectedProject()!.liveUrl"
-                 target="_blank"
-                 rel="noopener noreferrer"
-                 class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-xs text-[#06070a]
-                        bg-teal hover:shadow-[0_0_20px_rgba(0,245,184,0.4)]
-                        transition-all duration-200">
-                <i class="ti ti-external-link text-base" aria-hidden="true"></i>
-                <span>Launch Live App</span>
-              </a>
-            }
-          </div>
-        }
-
-      </div>
-    </div>
-  }
-
-    <!-- Live GitHub Activity & Contributions -->
-  <div appScrollReveal="left" [revealDelay]="150" class="mt-20 mb-10">
-    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal/[0.08] border border-teal/20 mb-2">
-      <i class="ti ti-brand-github text-teal text-xs" aria-hidden="true"></i>
-      <span class="text-teal text-xs font-mono font-medium uppercase tracking-wider">GitHub Activity</span>
-    </div>
-
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
-      <div>
-        <h3 class="text-text-primary font-extrabold text-2xl sm:text-3xl tracking-tight">
-          Contributions & Repositories
-        </h3>
-        <p class="text-text-secondary text-sm mt-1">
-          Open-source contributions and software repositories.
-        </p>
-      </div>
-      <a href="https://github.com/hardik-khandala" target="_blank" rel="noopener noreferrer"
-        class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-mono font-medium text-text-primary bg-white/[0.04] border border-white/[0.08] hover:border-teal/40 hover:text-teal transition-all self-start sm:self-auto">
-        <i class="ti ti-brand-github text-sm" aria-hidden="true"></i>
-        <span>github.com/hardik-khandala</span>
-        <i class="ti ti-arrow-up-right text-xs" aria-hidden="true"></i>
-      </a>
-    </div>
-
-    <!-- Live Contributions Heatmap Card -->
-    <div [appScrollReveal]="'up'" [revealDelay]="200"
-      class="glass-card rounded-2xl p-6 border border-white/[0.08] mb-6 overflow-hidden">
-      <div class="flex items-center justify-between gap-2 mb-4">
-        <div class="flex items-center gap-2">
-          <i class="ti ti-calendar-stats text-teal text-lg" aria-hidden="true"></i>
-          <span class="text-text-primary font-mono font-semibold text-sm">Contribution Heatmap</span>
-        </div>
-        @if (userStats()) {
-        <div class="flex items-center gap-3 text-xs font-mono text-text-muted">
-          <span>{{ userStats()!.public_repos }} Repos</span>
-          <span>•</span>
-          <span>{{ userStats()!.followers }} Followers</span>
-        </div>
-        }
-      </div>
-
-      <!-- Live GHChart Heatmap -->
-      <div class="w-full overflow-x-auto modern-scrollbar pb-2">
-        <img src="https://ghchart.rshah.org/00f5b8/hardik-khandala" alt="Hardik Khandala GitHub Contributions"
-          class="min-w-[650px] w-full object-contain filter rounded-lg" loading="lazy" />
-      </div>
-    </div>
-
-    <!-- Repositories Grid -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-      @for (repo of repos(); track repo.name; let i = $index) {
-      <a [href]="repo.url" target="_blank" rel="noopener noreferrer" [appScrollReveal]="i % 2 === 0 ? 'left' : 'right'"
-        [revealDelay]="i * 100"
-        class="glass-card rounded-2xl p-5 border border-white/[0.08] flex flex-col justify-between gap-4 group hover:border-teal/40 transition-all duration-300 block">
-
-        <div class="flex flex-col gap-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <div
-              class="flex items-center gap-2 text-text-primary font-mono font-bold text-sm truncate group-hover:text-teal transition-colors">
-              <i class="ti ti-bookmark text-teal text-base shrink-0" aria-hidden="true"></i>
-              <span class="truncate">{{ repo.name }}</span>
             </div>
-            <i class="ti ti-arrow-up-right text-text-muted group-hover:text-teal group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all text-xs"
-              aria-hidden="true"></i>
           </div>
 
-          <p class="text-text-secondary text-xs leading-relaxed line-clamp-2">
-            {{ repo.description || 'Public GitHub project by Hardik Khandala.' }}
-          </p>
-
-          @if (repo.topics && repo.topics.length > 0) {
-          <div class="flex flex-wrap gap-1 pt-1">
-            @for (topic of repo.topics.slice(0, 3); track topic) {
-            <span
-              class="px-2 py-0.5 text-[9px] font-mono rounded bg-white/[0.03] border border-white/[0.06] text-text-muted">
-              #{{ topic }}
-            </span>
-            }
-          </div>
-          }
-        </div>
-
-        <div class="flex items-center gap-4 pt-3 border-t border-white/[0.06] text-text-muted text-xs font-mono">
-          @if (repo.language) {
-          <div class="flex items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full inline-block" [style.backgroundColor]="repo.languageColor"></span>
-            <span>{{ repo.language }}</span>
-          </div>
-          }
-          <div class="flex items-center gap-1 hover:text-teal transition-colors">
-            <i class="ti ti-star text-xs" aria-hidden="true"></i>
-            <span>{{ repo.stars }}</span>
-          </div>
-          <div class="flex items-center gap-1 hover:text-teal transition-colors">
-            <i class="ti ti-git-fork text-xs" aria-hidden="true"></i>
-            <span>{{ repo.forks }}</span>
-          </div>
-        </div>
-
-      </a>
+        </article>
       }
     </div>
+  </section>
 
-  </div>
+  <!-- Skills -->
+  <section class="max-w-[1120px] mx-auto px-[24px] md:px-[48px] py-[32px] md:py-[48px]">
+    <div class="md:grid md:grid-cols-12 md:gap-[24px]">
+      <div class="md:col-span-8 max-w-[68ch]">
+        <h2 class="type-h2 text-[#111111]">
+          Skills
+        </h2>
 
-</section>
+        <p class="type-body text-[#111111] mt-[16px]">
+          {{ skillsProse }}
+        </p>
+
+        <p class="type-mono text-[#6B6B6B] mt-[16px]">
+          {{ skillsLine }}
+        </p>
+      </div>
+    </div>
+  </section>
+
+</div>

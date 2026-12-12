@@ -136,7 +136,7 @@ export class CustomCursor implements AfterViewInit, OnDestroy {
     }
 
     if (spot && this.isVisible) {
-      spot.style.background = `radial-gradient(750px circle at ${this.mouseX}px ${this.mouseY}px, rgba(0, 245, 184, 0.075) 0%, rgba(168, 85, 247, 0.035) 40%, transparent 75%)`;
+      spot.style.background = `radial-gradient(750px circle at ${this.mouseX}px ${this.mouseY}px, rgba(0, 245, 184, 0.075) 0%, transparent 75%)`;
     }
 
     this.animFrameId = requestAnimationFrame(this.renderLoop.bind(this));

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting — Hardik Khandala</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (function () {
+      var path = window.location.pathname.replace(/\/+$/, '').toLowerCase();
+      var segment = path.split('/').pop();
+      var hash = (segment === 'work' || segment === 'about' || segment === 'home')
+        ? '#' + segment
+        : '';
+      window.location.replace('/' + hash);
+    })();
+  </script>
+  <meta http-equiv="refresh" content="0; url=/">
+</head>
+<body style="background:#FAF9F7;color:#111111;font-family:system-ui,sans-serif;padding:2rem;">
+  <p>Redirecting to <a href="/#work" style="color:#0E5A4F;">Hardik Khandala</a>…</p>
+</body>
+</html>

@@ -1,8 +1,8 @@
 export interface HeroData {
-  greeting:    string;
-  name:        string;
-  roles:       string[];
-  description: string;
+  locationStatus: string;
+  name:           string;
+  role:           string;
+  description:    string;
   cta: {
     primary:   CtaLink;
     secondary: CtaLink;
@@ -17,6 +17,5 @@ export interface CtaLink {
 
 export interface SocialLink {
   label: string;
-  icon:  string;
   url:   string;
 }

@@ -1,17 +1,19 @@
 import { EmploymentType, WorkMode } from '../enums/experience.enum';
 
+export type YearMonth = `${number}-${number}`;
+
 export interface Role {
   title:       string;
   type:        EmploymentType;
-  startDate:   Date;        // 'MMM YYYY' e.g. 'Jul 2025'
-  endDate:     Date | null; // null = Present
+  startDate:   YearMonth;
+  endDate:     YearMonth | null;
   description: string[];
-  skills:      string[];
+  skills?:     string[];
+  promoted?:   boolean;
 }
 
 export interface Experience {
   company:  string;
-  logo:     string;
   location: string;
   workMode: WorkMode;
   roles:    Role[];

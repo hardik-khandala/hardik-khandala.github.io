@@ -1,8 +1,11 @@
 export interface Project {
   title:        string;
-  description:  string;
-  details:      string[];
-  githubUrl:    string | null;
-  liveUrl:      string | null;
-  technologies: string[];
+  imageUrl:     string;
+  imageAlt:     string;
+  whatItDoes:   string;
+  theHardPart:  string;
+  whatHappened: string;
+  linkLabel:    string;
+  linkUrl:      string;
+  isExternal:   boolean;
 }

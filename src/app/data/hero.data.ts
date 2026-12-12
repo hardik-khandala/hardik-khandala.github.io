@@ -1,18 +1,17 @@
 import { HeroData } from '../core/models/hero.model';
 
 export const HERO_DATA: HeroData = {
-  greeting:    'Hey, I am',
-  name:        'Hardik Khandala',
-  roles:       ['Software Engineer', 'AI Engineer', 'Full Stack Developer'],
-  description: 'I build production-grade AI systems and full stack applications. Passionate about agentic LLM architectures, real-time pipelines, and clean scalable backends.',
+  locationStatus: 'Ahmedabad, India · Open to work',
+  name:           'Hardik Khandala',
+  role:           'Software Engineer',
+  description:    'I build AI agents and web applications. Most recently, I shipped InstaBuild360, a 3D metal building configurator with a real-time LangChain voice pipeline.',
   cta: {
-    primary:   { label: 'View My Work',   url: '/work'              },
-    secondary: { label: 'Download Resume', url: 'assets/resume.pdf' },
+    primary:   { label: 'View My Work',    url: '#work'              },
+    secondary: { label: 'Download Resume', url: 'assets/resume.pdf'  },
   },
   social: [
-    { label: 'GitHub',   icon: 'ti-brand-github',   url: 'https://github.com/hardik-khandala'   },
-    { label: 'LinkedIn', icon: 'ti-brand-linkedin',  url: 'https://linkedin.com/in/hardik-khandala' },
-    { label: 'Twitter',  icon: 'ti-brand-x',   url: 'https://twitter.com/hardik_khandala'   },
-    { label: 'Instagram',icon: 'ti-brand-instagram', url: 'https://instagram.com/hardik.khandala22' },
+    { label: 'GitHub',   url: 'https://github.com/hardik-khandala'      },
+    { label: 'LinkedIn', url: 'https://linkedin.com/in/hardik-khandala' },
+    { label: 'Twitter',  url: 'https://twitter.com/hardik_khandala'     },
   ],
 };
