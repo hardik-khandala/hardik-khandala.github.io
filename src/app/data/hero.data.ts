@@ -6,8 +6,8 @@ export const HERO_DATA: HeroData = {
   role:           'Software Engineer',
   description:    'I build AI agents and web applications. Most recently, I shipped InstaBuild360, a 3D metal building configurator with a real-time LangChain voice pipeline.',
   cta: {
-    primary:   { label: 'View My Work',    url: '#work'              },
-    secondary: { label: 'Download Resume', url: 'assets/resume.pdf'  },
+    primary:   { label: 'View My Work', url: '#work' },
+    secondary: { label: 'View Resume',  url: 'https://drive.google.com/file/d/1iXEb9eJZaLS6ulNRyi-DmUz7OUH2w7MR/view?usp=drive_link' },
   },
   social: [
     { label: 'GitHub',   url: 'https://github.com/hardik-khandala'      },

@@ -7,7 +7,7 @@ export const ABOUT_FACTS: AboutFact[] = [
   { label: 'Based',   value: 'Ahmedabad, India' },
   { label: 'Focus',   value: 'AI Agents & Backend Systems' },
   { label: 'Open to', value: 'Backend & AI Engineering Roles' },
-  { label: 'Status',  value: 'Open to work' },
+  { label: 'Status',  value: 'Upcoming SE at TCS' },
 ];
 
 export const SKILLS_PROSE =

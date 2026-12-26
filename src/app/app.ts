@@ -30,6 +30,15 @@ export class App {
       } catch {
         // Ignore storage access errors in restricted contexts.
       }
+      const pathname = window.location.pathname.replace(/\/+$/, '').toLowerCase();
+      if (pathname && pathname !== '/index.html') {
+        const segment = pathname.split('/').pop();
+        if (!target && (segment === Section.About || segment === Section.Work)) {
+          target = segment;
+        }
+        window.history.replaceState(null, '', '/' + (target ? `#${target}` : ''));
+      }
+
       if (target === Section.About || target === Section.Work) {
         this.sectionNavigation.scrollTo(target);
       }

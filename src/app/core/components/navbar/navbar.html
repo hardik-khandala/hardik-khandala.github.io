@@ -5,19 +5,5 @@
        class="type-mono text-[#111111] whitespace-nowrap shrink-0">
       Hardik Khandala
     </a>
-
-    <nav aria-label="Primary" class="flex items-center gap-[16px] md:gap-[24px]">
-      @for (link of navLinks; track link.section) {
-        <a [href]="'#' + link.section"
-           (click)="scrollTo(link.section, $event)"
-           [attr.aria-current]="activeSection() === link.section ? 'location' : null"
-           [class]="activeSection() === link.section
-             ? 'link-editorial text-[#0F5132]'
-             : 'text-[#6B6B6B] hover:text-[#111111]'"
-           class="type-mono whitespace-nowrap">
-          {{ link.label }}
-        </a>
-      }
-    </nav>
   </div>
 </header>
