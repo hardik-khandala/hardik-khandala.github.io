@@ -2,6 +2,17 @@ import { Project } from '../core/models/project.model';
 
 export const PROJECT_DATA: Project[] = [
   {
+    title: 'LocalPDF',
+    imageUrl: 'assets/projects/localpdf.png',
+    imageAlt: 'Technical line-art schematic of client-side PDF and image tools including merge, split, rotate, sign, watermark, lock, and KB-target compression.',
+    whatItDoes: '100% client-side PDF and image utility suite in Angular and Tailwind CSS supporting merge, split, compress, organize, sign, watermark, password lock/unlock, and image conversion.',
+    theHardPart: 'Running PDF rendering, compression, and offline worker processing strictly in browser memory with zero server uploads or external CDN calls.',
+    whatHappened: 'Shipped with lazy-loaded standalone routes, pdf-lib, local pdfjs-dist workers, jszip, and HTML5 Canvas compression deployed on Cloudflare.',
+    linkLabel: 'Open live app',
+    linkUrl: 'https://localpdf.hardik-khandala.workers.dev',
+    isExternal: true,
+  },
+  {
     title: 'InstaBuild360',
     imageUrl: 'assets/projects/instabuild360.png',
     imageAlt: 'Isometric wireframe line drawing of a metal building frame with dimension lines and a configuration panel.',
