@@ -1,9 +1,20 @@
 import { Project } from '../core/models/project.model';
 
 export const PROJECT_DATA: Project[] = [
+    {
+    title: 'GSRTC BusRadar',
+    imageUrl: 'assets/projects/gsrtc-busradar.webp',
+    imageAlt: 'Technical line-art schematic of GSRTC BusRadar showing GTFS schedule and 369 station cards feeding into a Gujarat highway interpolation map with directional bus nodes, an IST clock slider, timetable search, and a live tracking stop timeline.',
+    whatItDoes: 'Real-time Gujarat State Road Transport Corporation (GSRTC) transit radar and origin-to-destination timetable finder built with Angular, MapLibre GL JS, OpenFreeMap, and FastAPI.',
+    theHardPart: 'Animating 1,200+ concurrent buses smoothly along real curved Gujarat highways on mobile and desktop without polling a server every second or losing marker alignment on zoom.',
+    whatHappened: 'Engineered a timetable interpolation pipeline over 5,788 daily GTFS trips, 2,249 highway polylines, and 369 enriched booking stations with synchronized SVG map projection deployed full-stack on Vercel.',
+    linkLabel: 'Open live app',
+    linkUrl: 'https://gsrtc-bus-radar.vercel.app/',
+    isExternal: true,
+  },
   {
     title: 'LocalPDF',
-    imageUrl: 'assets/projects/localpdf.png',
+    imageUrl: 'assets/projects/localpdf.webp',
     imageAlt: 'Technical line-art schematic of client-side PDF and image tools including merge, split, rotate, sign, watermark, lock, and KB-target compression.',
     whatItDoes: '100% client-side PDF and image utility suite in Angular and Tailwind CSS supporting merge, split, compress, organize, sign, watermark, password lock/unlock, and image conversion.',
     theHardPart: 'Running PDF rendering, compression, and offline worker processing strictly in browser memory with zero server uploads or external CDN calls.',
